@@ -536,6 +536,89 @@ export const PROSPECTS: Record<string, ProspectDemo> = {
             },
         ],
     },
+
+    'albritton-roofing': {
+        slug: 'albritton-roofing',
+        businessName: 'Albritton Roofing Industries',
+        city: 'St. Petersburg',
+        serviceAreas: ['St. Petersburg', 'Clearwater', 'Pinellas Park', 'Largo', 'Tampa Bay'],
+        phoneDisplay: '(727) 822-1722',
+        phoneHref: '+17278221722',
+        rating: '4.6',
+        reviewCount: 78,
+        headline: 'Pinellas Roofing Heritage Since 1949.',
+        subheadline: 'Steep-slope shingles, clay tile, metal & flat roofs across St. Pete. Price your roof below or call ARI.',
+        warrantyNote: 'Serving Pinellas County Since 1949 · Clean BBB Record',
+        // Matched directly to ARI Albritton Roofing's Royal Blue & Crimson Red logo (#1E32C8 / #DC1418)
+        accentHex: '#1E32C8',
+        secondaryAccentHex: '#DC1418',
+        logoUrl: '/logos/albritton-roofing.png',
+        currency: 'USD',
+        regionLabel: 'Pinellas County',
+        postalPlaceholder: 'ZIP Code (e.g. 33713)',
+        heroImage:
+            'https://images.unsplash.com/photo-1643225523483-e2c434191bba?auto=format&fit=crop&w=1400&q=85',
+        secondaryImage:
+            'https://images.unsplash.com/photo-1605450098589-d2586aafa386?auto=format&fit=crop&w=900&q=80',
+        stats: [
+            { value: '1949', label: 'Florida Roots' },
+            { value: '4.6 ★', label: 'Verified Rating' },
+            { value: 'Free', label: 'On-Site Estimates' },
+        ],
+        services: [
+            {
+                title: 'Steep-Slope Shingle Roofs',
+                description: 'Full tear-offs, custom roof lines & wind-rated architectural shingles.',
+                tag: 'Residential',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1643225523483-e2c434191bba?auto=format&fit=crop&w=900&q=80',
+            },
+            {
+                title: 'Clay Tile & Custom Roofs',
+                description: 'Precision clay tile installations & complex historic St. Pete roof builds.',
+                tag: 'Historic & Custom',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1605450098589-d2586aafa386?auto=format&fit=crop&w=900&q=80',
+            },
+            {
+                title: 'Coastal Metal Roofing',
+                description: 'Standing seam steel & aluminum roofs built for Pinellas salt air & wind.',
+                tag: '50-Yr System',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1779941674155-429b26d214c4?auto=format&fit=crop&w=900&q=80',
+            },
+            {
+                title: 'Modified Flat & Coatings',
+                description: 'Modified bitumen flat systems & Hydro-Sheen protective roof coatings.',
+                tag: 'Commercial / Flat',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1537902681360-cee1e4f5206b?auto=format&fit=crop&w=900&q=80',
+            },
+        ],
+        projects: [
+            {
+                title: 'Old Northeast Historic Clay Tile',
+                area: 'St. Petersburg, FL',
+                system: 'Custom Clay Tile · Full Underlayment Rebuild',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1605450098589-d2586aafa386?auto=format&fit=crop&w=900&q=80',
+            },
+            {
+                title: 'Snell Isle Coastal Metal Re-Roof',
+                area: 'St. Petersburg, FL',
+                system: 'Standing Seam Metal · Hurricane-Rated',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1779941674155-429b26d214c4?auto=format&fit=crop&w=900&q=80',
+            },
+            {
+                title: 'Clearwater Shingle & Flat System',
+                area: 'Clearwater, FL',
+                system: 'Architectural Shingles + Modified Bitumen Flat',
+                imageUrl:
+                    'https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=900&q=80',
+            },
+        ],
+    },
 };
 
 export function getProspect(slug: string): ProspectDemo | undefined {
