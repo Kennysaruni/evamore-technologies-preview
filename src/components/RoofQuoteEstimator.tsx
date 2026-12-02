@@ -9,6 +9,8 @@ interface EstimatorProps {
     businessName: string;
     city: string;
     accentHex: string;
+    currency?: 'CAD' | 'USD';
+    postalPlaceholder?: string;
 }
 
 const ESTIMATES: Record<RoofType, Record<HomeSize, [number, number]>> = {
@@ -47,10 +49,11 @@ const SIZE_OPTIONS: { id: HomeSize; label: string; sqft: string }[] = [
     { id: 'large', label: 'Large Detached', sqft: '2,500+ sq ft' },
 ];
 
-function formatCAD(n: number) {
-    return new Intl.NumberFormat('en-CA', {
+function formatCurrency(n: number, currency: 'CAD' | 'USD' = 'CAD') {
+    const locale = currency === 'USD' ? 'en-US' : 'en-CA';
+    return new Intl.NumberFormat(locale, {
         style: 'currency',
-        currency: 'CAD',
+        currency,
         maximumFractionDigits: 0,
     }).format(n);
 }
@@ -59,6 +62,8 @@ export default function RoofQuoteEstimator({
     businessName,
     city,
     accentHex,
+    currency = 'CAD',
+    postalPlaceholder = 'Postal (e.g. L5B)',
 }: EstimatorProps) {
     const [step, setStep] = useState<1 | 2 | 3>(1);
     const [roofType, setRoofType] = useState<RoofType>('shingle');
@@ -115,10 +120,10 @@ export default function RoofQuoteEstimator({
                 <div className="space-y-5 py-2">
                     <div className="bg-[#FDFBF7] border border-stone-200/80 rounded-2xl p-5">
                         <p className="text-xs font-medium text-stone-500">
-                            Estimated {city} Range (CAD)
+                            Estimated {city} Range ({currency})
                         </p>
                         <p className="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 mt-1">
-                            {formatCAD(low)} – {formatCAD(high)}
+                            {formatCurrency(low, currency)} – {formatCurrency(high, currency)}
                         </p>
                     </div>
                     <div className="space-y-2 text-sm text-stone-600">
@@ -251,11 +256,11 @@ export default function RoofQuoteEstimator({
                                 {city} Ballpark Estimate
                             </div>
                             <div className="text-2xl font-bold tracking-tight text-stone-900 mt-0.5">
-                                {formatCAD(low)} – {formatCAD(high)}
+                                {formatCurrency(low, currency)} – {formatCurrency(high, currency)}
                             </div>
                         </div>
                         <span className="text-xs font-semibold px-3 py-1 rounded-full bg-stone-200/70 text-stone-700">
-                            CAD
+                            {currency}
                         </span>
                     </div>
 
@@ -280,7 +285,7 @@ export default function RoofQuoteEstimator({
                             <input
                                 type="text"
                                 required
-                                placeholder="Postal (e.g. L5B)"
+                                placeholder={postalPlaceholder}
                                 value={postal}
                                 onChange={(e) => setPostal(e.target.value)}
                                 className="w-full px-4 py-3.5 rounded-2xl border border-stone-200 bg-stone-50/50 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:bg-white focus:border-stone-400"

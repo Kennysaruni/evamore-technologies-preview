@@ -149,11 +149,21 @@ async function ProspectDemoContent({ params }: PageProps) {
               className="flex items-center gap-3 text-base sm:text-lg font-bold tracking-tight text-stone-900 truncate"
             >
               {prospect.logoUrl ? (
-                <img
-                  src={prospect.logoUrl}
-                  alt={prospect.businessName}
-                  className="h-9 sm:h-11 w-auto max-w-[180px] sm:max-w-[220px] object-contain shrink-0"
-                />
+                <span
+                  className={
+                    prospect.logoDarkBg
+                      ? 'inline-flex items-center justify-center bg-stone-950 px-3.5 py-1.5 rounded-full shrink-0'
+                      : 'inline-flex items-center justify-center shrink-0'
+                  }
+                >
+                  <img
+                    src={prospect.logoUrl}
+                    alt={prospect.businessName}
+                    className={`h-8 sm:h-10 w-auto max-w-[170px] sm:max-w-[210px] object-contain ${
+                      prospect.logoRounded ? 'rounded-full' : ''
+                    }`}
+                  />
+                </span>
               ) : (
                 <span
                   style={{ backgroundColor: prospect.accentHex }}
@@ -397,6 +407,8 @@ async function ProspectDemoContent({ params }: PageProps) {
                   businessName={prospect.businessName}
                   city={prospect.city}
                   accentHex={prospect.accentHex}
+                  currency={prospect.currency}
+                  postalPlaceholder={prospect.postalPlaceholder}
                 />
               </div>
             </div>
@@ -607,7 +619,7 @@ async function ProspectDemoContent({ params }: PageProps) {
                   style={{ color: prospect.accentHex }}
                   className="text-xs font-semibold uppercase tracking-wider"
                 >
-                  Active GTA Service Coverage
+                  Active {prospect.regionLabel ?? 'GTA'} Service Coverage
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   {prospect.serviceAreas.map((area) => (
@@ -649,11 +661,21 @@ async function ProspectDemoContent({ params }: PageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
             {prospect.logoUrl && (
-              <img
-                src={prospect.logoUrl}
-                alt={prospect.businessName}
-                className="h-7 w-auto max-w-[140px] object-contain"
-              />
+              <span
+                className={
+                  prospect.logoDarkBg
+                    ? 'inline-flex items-center justify-center bg-stone-950 px-3 py-1 rounded-full shrink-0'
+                    : 'inline-flex items-center justify-center shrink-0'
+                }
+              >
+                <img
+                  src={prospect.logoUrl}
+                  alt={prospect.businessName}
+                  className={`h-7 w-auto max-w-[140px] object-contain ${
+                    prospect.logoRounded ? 'rounded-full' : ''
+                  }`}
+                />
+              </span>
             )}
             <p>© 2026 {prospect.businessName}. All rights reserved.</p>
           </div>
